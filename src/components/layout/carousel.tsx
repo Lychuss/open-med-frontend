@@ -4,6 +4,13 @@ import { useTokenContext } from "@/context/tokenContext";
 import { useDoctorsContext } from '@/context/doctorsContext';
 import Login from './login';
 
+type MyProps = {
+  className?: string,
+  size?: string,
+  height?: string,
+  hidden?: string,
+  search?: string 
+}
 
 type Slide = {
   id: number;
@@ -20,7 +27,7 @@ const categories: Slide[] = [
 ];
 
 // TODO: I NEED TO UNSERTAND THIS LATER, ITS A PREMADE TEMPLATE
-export default function Carousel() {
+export default function Carousel(props: MyProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState<boolean>(true);
   const [atEnd, setAtEnd] = useState<boolean>(false);
@@ -85,7 +92,7 @@ export default function Carousel() {
           <div
             ref={trackRef}
             onScroll={updateState}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className={`flex ${props.hidden} snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           >
           {categories.map((category) => (
             <div
@@ -100,17 +107,17 @@ export default function Carousel() {
         <div
           ref={trackRef}
           onScroll={updateState}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={props.className}
         >
-          {slides.map((slide) => (
+          {slides.filter((slide) => props.search ?  slide.expertise.map((expertise) => expertise.name).includes(props.search) : true).map((slide) => (
             <div
               key={slide.id}
-              className={`flex flex-col h-[350px] w-60 shrink-0 snap-start rounded-xl text-2xl space-y-3 active:scale-90 transition-all transform
-                duraiton-300 ease-in-out`}
+              className={`flex flex-col h-[350px] ${props.size} shrink-0 snap-start rounded-xl text-2xl space-y-3 active:scale-90 transition-all transform
+                duraiton-300 ease-in-out mb-[1.5rem]`}
               onClick={() => setClick(true)}
             >
                 <div className='relative'>
-                    <Image src={"/images/landing-three.jpg"} alt={slide.id} width={1000} height={1000} className="rounded-xl w-full h-[130px]" />
+                    <Image src={"/images/landing-three.jpg"} alt={slide.id} width={1000} height={1000} className={`rounded-xl w-full ${props.height}`} />
                     
                 </div>
                 <div className="w-full space-y-1">
